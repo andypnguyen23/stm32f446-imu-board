@@ -4,6 +4,10 @@
 	(generator_version "10.0")
 	(uuid "2764a1a9-f693-48bc-b4e1-f542ceb13051")
 	(paper "A3")
+	(title_block
+		(title "STM32F446-IMU-BOARD")
+		(rev "A")
+	)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x02"
 			(pin_names
@@ -6394,7 +6398,7 @@
 			(uuid "48f12f00-f32e-4d63-9b58-380d8601057f")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "#FLG02")
 					(unit 1)
@@ -6475,7 +6479,7 @@
 			(uuid "307c0e1f-a404-4b6e-ade1-88fc738d14a8")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "C6")
 					(unit 1)
@@ -6552,7 +6556,7 @@
 			(uuid "436a4026-32fc-4c16-96d3-7dcd56012038")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "#PWR01")
 					(unit 1)
@@ -6645,7 +6649,7 @@
 			(uuid "eb6bbe1e-c6de-443d-81bb-3c8a56b8874c")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "J2")
 					(unit 1)
@@ -6726,7 +6730,7 @@
 			(uuid "6d23be9c-110c-4c81-8a6f-e56f5848d8bf")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "C5")
 					(unit 1)
@@ -6808,7 +6812,7 @@
 			(uuid "70943eb8-8a1f-4657-80ec-a965fd9ae4a8")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "C10")
 					(unit 1)
@@ -7077,7 +7081,7 @@
 			(uuid "b77d705e-80dd-448e-9be0-01de77592c12")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "U1")
 					(unit 1)
@@ -7159,7 +7163,7 @@
 			(uuid "a7e88bb9-469e-4cd4-aecd-74e7da08368b")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "R3")
 					(unit 1)
@@ -7256,7 +7260,7 @@
 			(uuid "116cb87b-8792-4d69-bb4f-d93da5ff4e8d")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "J4")
 					(unit 1)
@@ -7345,7 +7349,7 @@
 			(uuid "423e5e7e-9713-420d-b66f-619c70d6a468")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "U2")
 					(unit 1)
@@ -7430,7 +7434,7 @@
 			(uuid "de4facff-a541-4118-850a-8ce8d295496a")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "J3")
 					(unit 1)
@@ -7521,7 +7525,7 @@
 			(uuid "bd881c40-958b-44d2-b1d8-0010b106fdeb")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "J5")
 					(unit 1)
@@ -7603,7 +7607,7 @@
 			(uuid "0348e5e2-8999-45a6-8caf-42bcf95f9496")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "J1")
 					(unit 1)
@@ -7684,7 +7688,7 @@
 			(uuid "46bc14e1-be7c-4166-8fbd-de683fd9add1")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "C1")
 					(unit 1)
@@ -7765,7 +7769,7 @@
 			(uuid "446cce14-6e3e-4db6-8db9-64ee7bb44f8d")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "C13")
 					(unit 1)
@@ -7843,7 +7847,7 @@
 			(uuid "69263b6c-86fe-41aa-bfe4-9f037961cd22")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "#PWR05")
 					(unit 1)
@@ -7924,7 +7928,7 @@
 			(uuid "6ccd5b39-e0cf-48c8-8fe1-8df9d971c872")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "C12")
 					(unit 1)
@@ -8005,7 +8009,7 @@
 			(uuid "8f2427c9-1cc2-47da-8213-6de086b9b641")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "C11")
 					(unit 1)
@@ -8087,7 +8091,7 @@
 			(uuid "ce48107d-0c26-4228-bede-ac27ad0d55d6")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "R4")
 					(unit 1)
@@ -8164,7 +8168,7 @@
 			(uuid "208cab38-45b5-4495-82c4-664b066a5627")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "#PWR04")
 					(unit 1)
@@ -8241,7 +8245,7 @@
 			(uuid "f4afb885-c9be-4855-ae67-ad5015b38208")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "#PWR03")
 					(unit 1)
@@ -8322,7 +8326,7 @@
 			(uuid "f849ea1c-7383-4968-8c64-da8a47599e46")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "R2")
 					(unit 1)
@@ -8404,7 +8408,7 @@
 			(uuid "e052d9fc-c9d7-4867-86dc-e4cf73225108")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "C9")
 					(unit 1)
@@ -8485,7 +8489,7 @@
 			(uuid "8f056f23-e1a7-45d6-9bc2-9b01b3a5f5a1")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "C7")
 					(unit 1)
@@ -8566,7 +8570,7 @@
 			(uuid "7fd51278-870d-47af-b995-aba8a235ff00")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "C8")
 					(unit 1)
@@ -8646,7 +8650,7 @@
 			(uuid "f1f949cf-667a-4f78-98e1-d9a68b9c1807")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "SW1")
 					(unit 1)
@@ -8723,7 +8727,7 @@
 			(uuid "a0fb3320-33b9-4093-88d8-5f8b7ac28902")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "#PWR07")
 					(unit 1)
@@ -8801,7 +8805,7 @@
 			(uuid "4632e7c8-b164-418d-ae0a-0e7753edcaf6")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "#PWR06")
 					(unit 1)
@@ -8879,7 +8883,7 @@
 			(uuid "33aac67b-101b-4d67-a4c7-56a89e19296d")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "#PWR02")
 					(unit 1)
@@ -8972,7 +8976,7 @@
 			(uuid "5681d411-e76b-419c-b250-ba39190c34ab")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "D2")
 					(unit 1)
@@ -9053,7 +9057,7 @@
 			(uuid "453bfc86-30cf-4464-8839-0ea54a053912")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "C3")
 					(unit 1)
@@ -9134,7 +9138,7 @@
 			(uuid "5970af3c-2d52-4da8-bde8-168e1d37d4ad")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "C2")
 					(unit 1)
@@ -9212,7 +9216,7 @@
 			(uuid "821a9e84-8f47-4dbe-ae05-b60c86186ee5")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "#FLG01")
 					(unit 1)
@@ -9294,7 +9298,7 @@
 			(uuid "0d64addc-de7d-4b2d-8ce2-099cac8cc528")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "R1")
 					(unit 1)
@@ -9375,7 +9379,7 @@
 			(uuid "cb7f9ceb-b5c6-4ff1-aac0-9c4295198c3b")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "C4")
 					(unit 1)
@@ -9483,7 +9487,7 @@
 			(uuid "49ada47e-42c1-4e59-a0d4-f3dd3101c0da")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "Y1")
 					(unit 1)
@@ -9576,7 +9580,7 @@
 			(uuid "e82d3311-3999-4e8e-bc3f-5dd3f14e0d99")
 		)
 		(instances
-			(project "capstone-board"
+			(project "stm32f446-imu-board"
 				(path "/2764a1a9-f693-48bc-b4e1-f542ceb13051"
 					(reference "D1")
 					(unit 1)

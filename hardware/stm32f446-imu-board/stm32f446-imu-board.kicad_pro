@@ -39,9 +39,9 @@
         "other_text_thickness": 0.15,
         "other_text_upright": false,
         "pads": {
-          "drill": 1.0,
-          "height": 1.7,
-          "width": 1.7
+          "drill": 3.2,
+          "height": 3.2,
+          "width": 3.2
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,
@@ -257,7 +257,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "A"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -506,7 +506,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "capstone-board.kicad_pro",
+    "filename": "stm32f446-imu-board.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -563,7 +563,7 @@
     "last_paths": {
       "idf": "",
       "netlist": "",
-      "plot": "",
+      "plot": "fabrication/",
       "specctra_dsn": "",
       "step": "",
       "vrml": ""
@@ -695,8 +695,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "capstone-board.kicad_sch",
-        "name": "capstone-board",
+        "filename": "stm32f446-imu-board.kicad_sch",
+        "name": "stm32f446-imu-board",
         "uuid": "2764a1a9-f693-48bc-b4e1-f542ceb13051"
       }
     ],
@@ -706,7 +706,7 @@
   "sheets": [
     [
       "2764a1a9-f693-48bc-b4e1-f542ceb13051",
-      "capstone-board"
+      "stm32f446-imu-board"
     ]
   ],
   "text_variables": {},
