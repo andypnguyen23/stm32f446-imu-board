@@ -1,9 +1,17 @@
-# STM32 Embedded Firmware Capstone
+# STM32F446 IMU Board
 
-![unit tests](https://github.com/andypnguyen23/STM32-Embedded-Firmware-Capstone/actions/workflows/tests.yml/badge.svg)
+![unit tests](https://github.com/andypnguyen23/stm32f446-imu-board/actions/workflows/tests.yml/badge.svg)
 
-Embedded firmware project on an STM32 Nucleo-F446RE: a sensor driver, serial output, and CAN bus communication, built to practice bare-metal-style C, bus protocols, and hardware debugging. It also includes a custom STM32F446 board designed in KiCad.
+Firmware, a driver library, and a custom board for an STM32F446RE with an LSM6DS3 IMU. The firmware runs FreeRTOS on a Nucleo-F446RE: an interrupt-driven SPI sensor driver, a sensor and report task pipeline, and IMU data passed between the chip's two CAN controllers. The driver is hardware-independent and unit-tested in CI, and a custom KiCad board built around the same microcontroller has been designed and ordered from JLCPCB.
 
+**Highlights**
+
+- SPI driver for the LSM6DS3 with a data-ready interrupt, checked against logic analyzer captures
+- Hardware-independent driver (function pointers) with 46 host unit tests running in GitHub Actions
+- FreeRTOS pipeline (sensor task, report task, queue, SPI mutex) run for 9.5 minutes and 57,000 samples with zero lost or corrupted samples
+- CAN communication between the F446's two controllers at 500 kbit/s, with more than 24,000 frames and zero lost
+- Custom KiCad board, ordered assembled from JLCPCB (bring-up after delivery)
+  
 ## Hardware
 
 - ST NUCLEO-F446RE (STM32F446RE, Arm Cortex-M4, on-board ST-LINK debugger)
