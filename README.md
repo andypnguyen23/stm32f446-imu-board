@@ -1,6 +1,6 @@
 # STM32F446 IMU Board
 
-![unit tests](https://github.com/andypnguyen23/STM32-Embedded-Firmware-Capstone/actions/workflows/tests.yml/badge.svg)
+![unit tests](https://github.com/andypnguyen23/stm32f446-imu-board/actions/workflows/tests.yml/badge.svg)
 
 Embedded firmware project on an STM32 Nucleo-F446RE: a sensor driver, serial output, and CAN bus communication, built to practice bare-metal-style C, bus protocols, and hardware debugging. It also includes a custom STM32F446 board designed in KiCad.
 
