@@ -2,7 +2,7 @@
 
 ![unit tests](https://github.com/andypnguyen23/STM32-Embedded-Firmware-Capstone/actions/workflows/tests.yml/badge.svg)
 
-Embedded firmware project on an STM32 Nucleo-F446RE: a sensor driver, serial output, and CAN bus communication, built to practice bare-metal-style C, bus protocols, and hardware debugging.
+Embedded firmware project on an STM32 Nucleo-F446RE: a sensor driver, serial output, and CAN bus communication, built to practice bare-metal-style C, bus protocols, and hardware debugging. It also includes a custom STM32F446 board designed in KiCad.
 
 ## Hardware
 
@@ -10,12 +10,15 @@ Embedded firmware project on an STM32 Nucleo-F446RE: a sensor driver, serial out
 - LSM6DS3 IMU breakout (SPI)
 - Two SN65HVD230 CAN transceiver modules (3.3 V)
 - 8-channel USB logic analyzer (24 MHz, used with PulseView)
+- Custom STM32F446RET6 board, designed in KiCad and ordered with JLCPCB assembly (see Custom board)
 
 ## Tools
 
 - STM32CubeIDE 2.3.0
 - STM32CubeMX (pin and clock configuration)
 - PulseView (logic analyzer captures, SPI and CAN decoders)
+- KiCad 10 (schematic and PCB layout)
+- JLCPCB (fabrication and assembly)
 
 ## Architecture
 
@@ -117,7 +120,8 @@ PA5 is also the on-board LD2 LED. SPI1 owns PA5 as the clock line, so the LED co
 - [x] Hardware-independent driver library with unit tests
 - [x] FreeRTOS tasks for sensor reading and reporting
 - [x] CAN communication between the F446's two CAN controllers
-- [ ] Custom board designed in KiCad
+- [x] Custom board designed in KiCad and ordered from JLCPCB (assembled)
+- [ ] Custom board bring-up (waiting for delivery)
 
 ## Driver overview
 
@@ -164,6 +168,63 @@ Every IMU sample is sent as two frames from CAN1, and CAN2 receives and checks t
   - `canAz`: the Z acceleration last received over CAN, which can be compared with the live reading
   - `esr1`, `esr2`, `st1`, `st2`: the controllers' error status registers and HAL states, kept as debugging aids
 - **Compile switch:** `CAN_LOOPBACK_TEST` in `main.c` selects a CAN1 loopback self-test (no transceivers needed) instead of the two-node setup.
+
+## Custom board
+
+A small custom board built around the same STM32F446RE (LQFP64), designed in KiCad 10 and ordered with JLCPCB assembly. The design files are in `hardware/`. **Status: ordered, waiting for delivery.**
+
+### Design
+
+| Block | Parts | Notes |
+|---|---|---|
+| Power | 5 V input on J1, AP2112K-3.3 regulator (SOT-23-5), 1 uF in and out | Everything runs at 3.3 V. A power LED (D1, 470 ohm) is on the 3.3 V rail. |
+| MCU | STM32F446RET6 (LQFP-64) | VBAT, four VDD pins, and VDDA tied to 3.3 V. Six 100 nF capacitors and a 1 uF at VDDA, plus 4.7 uF on VCAP_1 (the 64-pin package has a single VCAP pin). |
+| Clock | 8 MHz crystal on PH0 and PH1, two 20 pF load capacitors | The firmware currently runs from the internal HSI oscillator. The crystal is there for CAN timing and can be enabled in CubeMX (HSE 8 MHz, PLLM 8, PLLN 336, PLLP 4 for the same 84 MHz). |
+| Reset and boot | Reset button with 100 nF on NRST, 10 kohm from BOOT0 to GND | |
+| Programming | J2, a 6-pin SWD header in the Nucleo CN4 order: VDD, SWCLK, GND, SWDIO, NRST, SWO | The board can be programmed with a Nucleo's ST-LINK. |
+| Serial | J3: GND, TX (PA2), RX (PA3) | For a USB-serial adapter. |
+| IMU | J4 (7 pins) and J5 (5 pins) match the two pin columns of the LSM6DS3 breakout | A 10 kohm pull-up on the chip select keeps the IMU deselected while the MCU boots. |
+| LED | D2 with 1 kohm on PB0 | Bring-up LED. |
+
+### Pin map
+
+The IMU and UART pins are the same as in the Nucleo firmware, so the same code runs on the board.
+
+| Signal | MCU pin | Where |
+|---|---|---|
+| SPI1 SCK, MISO, MOSI | PA5, PA6, PA7 | J4 |
+| IMU chip select | PB6 | J4 |
+| IMU INT1 | PA10 | J5 |
+| USART2 TX, RX | PA2, PA3 | J3 |
+| User LED | PB0 | D2 |
+| SWD | PA13 (SWDIO), PA14 (SWCLK), PB3 (SWO), NRST | J2 |
+| Crystal | PH0, PH1 | Y1 |
+
+The CAN pins (PB8, PB9, PB12, PB13) and all other pins are not broken out on this revision, and are marked no-connect in the schematic.
+
+### Ordering
+
+- Footprints: 0603 passives, LQFP-64 10 x 10 mm at 0.5 mm pitch, SOT-23-5, a 3225 4-pin crystal, and 2.54 mm pin headers.
+- The through-hole headers and the reset button are hand-soldered. The surface-mount parts are assembled by JLCPCB.
+- During BOM matching, JLCPCB matched a white LED. White LEDs have a forward voltage near 3 V, so with these resistors on 3.3 V they would barely light. Pick red or green LEDs (about 2 V) for the power and user LEDs.
+- Several basic 0603 parts showed zero stock during matching, so in-stock equivalents with the same value were picked.
+
+### Files
+
+- `hardware/` - KiCad project (schematic, PCB layout, and project file), plus the schematic as a PDF
+- `hardware/fabrication/` - the Gerber and drill files, BOM, and component placement file used for the order
+
+### Bring-up plan
+
+Planned for when the board arrives. Each step is logged, including any fault found, to build a bring-up log.
+
+1. Inspect the board under magnification: solder bridges, and the orientation of the STM32, the regulator, and the LEDs.
+2. With the power off, measure resistance between 3.3 V and GND to rule out a short.
+3. Apply 5 V and check 3.3 V at the regulator output and at the MCU supply pins.
+4. Connect SWD from a Nucleo's ST-LINK and read the device ID.
+5. Blink the LED on PB0.
+6. Bring up UART and print a message.
+7. Read WHO_AM_I from the IMU over SPI, then run the full firmware.
 
 ## Unit tests
 
@@ -262,7 +323,6 @@ t=123690 n=12410 A 14 22 -975 G 2082 -4322 875 err=0 miss=0 qdrop=0 gaps=0 cantx
 **Logic analyzer, CAN (PulseView, 8 MHz, CAN decoder at 500 kbit/s).** One channel on module A's TX pin and one on module B's RX pin. Both decoders read the same frame: identifier `0x100`, DLC 8, data bytes `0E 00 12 00 34 FC 57 15` (ax 14 mg, ay 18 mg, az -972 mg, sample number 5463), and the same CRC-15 sequence `0x128B` on both. Each bit is about 2 microseconds wide, which confirms 500 kbit/s, and module B's signal lags module A's by a fraction of a microsecond, the delay through the two transceivers.
 
 ![CAN frame capture](docs/can_frame_capture.png)
-![CAN ACK capture](docs/can_ack_capture.png)
 
 ## Debugging log
 
@@ -272,7 +332,8 @@ t=123690 n=12410 A 14 22 -975 G 2082 -4322 875 err=0 miss=0 qdrop=0 gaps=0 cantx
 - **The INT1 handler disappeared after regenerating code.** CubeMX regenerates `HAL_GPIO_EXTI_Callback` in `main.c`. The INT1 handling moved into `EXTI15_10_IRQHandler` in `stm32f4xx_it.c`, inside a `USER CODE` block.
 - **CubeIDE tried to build the unit tests into the firmware.** The test program has its own `main()`, so the `tests/` folder is excluded from the CubeIDE build.
 - **CAN loopback timed out in `HAL_CAN_Start`.** The CAN RX pin needs an internal pull-up even in loopback mode, otherwise the controller never sees an idle bus. Fixed in the GPIO settings.
-- **CAN frames were never acknowledged.** `cantx` stuck at 3, `candrop` climbed, and `canrx` stayed at 0. Reading the CAN error status registers showed an acknowledge error on CAN1 with no bit errors, which meant the transmitter and its module were fine and the frames were reaching nobody. The bus between the two modules was not completely connected at first(the wires heading into the screw area of the CAN module). Once wires were replaced and CANL and CANH of each module were connected to each other, frames were acknowledged and recieved by CAN2.
+- **CAN frames were never acknowledged.** `cantx` stuck at 3, `candrop` climbed, and `canrx` stayed at 0. Reading the CAN error status registers showed an acknowledge error on CAN1 with no bit errors, which meant the transmitter and its module were fine and the frames were reaching nobody. The bus between the two modules was not completely connected at first. Once the wiring was fixed, frames were acknowledged and received.
+- **PCB ordering: a white LED and out-of-stock parts.** The JLCPCB BOM match picked a white LED, which would barely light at 3.3 V with a 470 ohm or 1 kohm resistor, and several basic 0603 parts had zero stock. Caught on the BOM review screen, and fixed by choosing red or green LEDs and in-stock resistors.
 
 ## Project layout
 
@@ -280,6 +341,7 @@ t=123690 n=12410 A 14 22 -975 G 2082 -4322 875 err=0 miss=0 qdrop=0 gaps=0 cantx
 - `Drivers/` - ST HAL, CMSIS, and board support package code
 - `Middlewares/` - FreeRTOS kernel and the CMSIS-RTOS v2 wrapper (generated by CubeMX)
 - `tests/` - host unit tests and Makefile
+- `hardware/` - KiCad project for the custom board, and the fabrication files
 - `docs/` - logic analyzer captures
 - `.github/workflows/` - runs the unit tests on every push
 - `*.ioc` - CubeMX configuration for the Nucleo-F446RE
