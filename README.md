@@ -1,4 +1,4 @@
-# STM32 Embedded Firmware Capstone
+# STM32F446 IMU Board
 
 ![unit tests](https://github.com/andypnguyen23/STM32-Embedded-Firmware-Capstone/actions/workflows/tests.yml/badge.svg)
 
